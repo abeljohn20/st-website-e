@@ -1,0 +1,49 @@
+/* Hero options: five design elements for the white hero, one shown at a time (heroes.js builds them into .hero-bg).
+   A review page, not a shipping version: the switcher at the bottom of the screen picks the option. */
+.ho-svg{position:absolute;left:0;top:0;overflow:visible}
+.ho-svg path,.ho-svg circle{fill:none;stroke:#DCD9D3;stroke-width:1;vector-effect:non-scaling-stroke}
+.ho-canvas{position:absolute;left:0;top:0}
+.ho-draw{stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+.ho-draw{animation:hoDraw 1.5s cubic-bezier(.3,.6,.2,1) both;animation-delay:calc(var(--k,0) * 90ms)}
+.ho-fade{animation:hoFade 1s ease both}
+}
+@keyframes hoDraw{from{stroke-dashoffset:1}}
+@keyframes hoFade{from{opacity:0}}
+
+/* 1 track lanes: the innermost lane is the page's own frame line, bending over the headline */
+.ho-svg .ho-run{stroke:#141414;stroke-width:1.5;stroke-dasharray:.035 .965;opacity:.55}
+@media (prefers-reduced-motion:no-preference){.ho-svg .ho-run{animation:hoRun 16s linear infinite}}
+@keyframes hoRun{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (min-width:1280px){
+.hero.ho-1>.frame,.hero.ho-3>.frame{border-image:linear-gradient(to bottom,transparent var(--bend,0px),var(--line) var(--bend,0px)) 1}
+}
+
+/* 2 dots: the picture runs behind the text, so the text is darker than elsewhere */
+.hero.ho-2 h1 span{color:#5C5C5C}
+.hero.ho-2 .hero-sub{color:var(--ink)}
+
+/* 3 arches */
+.ho-svg .ho-arch-fill{stroke:none;fill:url(#ho-arch-g)}
+.ho-svg .ho-arch-in{stroke:#E9E7E3}
+
+/* 4 the logo's curve */
+.ho-svg.ho-logo path{stroke:#D6D3CD;fill:rgba(20,20,20,.014)}
+.ho-logo{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 96%);mask-image:linear-gradient(to bottom,#000 55%,transparent 96%)}
+
+/* 5 pace line: one line down the page, drawn as you scroll */
+.ho-pace{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;overflow:visible}
+.ho-pace path{fill:none;stroke:#BDBAB4;stroke-width:1.25}
+.ho-pace circle{fill:#141414}
+
+/* the switcher */
+.ho-switch{position:fixed;left:50%;bottom:18px;z-index:80;transform:translateX(-50%);display:flex;align-items:center;gap:2px;max-width:calc(100vw - 16px);padding:5px;border-radius:999px;background:#141414;box-shadow:0 10px 30px -10px rgba(0,0,0,.45);font:500 13px/1 var(--sans);color:#A8A8A8;white-space:nowrap}
+.ho-switch>span{padding:0 10px 0 12px}
+.ho-switch button{display:flex;align-items:center;gap:7px;height:32px;padding:0 13px;border:0;border-radius:999px;background:none;color:#D6D6D6;font:inherit;cursor:pointer}
+.ho-switch button b{font:500 11px/1 var(--mono);color:#8A8A8A}
+.ho-switch button:hover{color:#FFFFFF}
+.ho-switch button[aria-pressed="true"]{background:#FFFFFF;color:#141414}
+.ho-switch button[aria-pressed="true"] b{color:#6B6B6B}
+.ho-switch button:focus-visible{outline:2px solid #FFFFFF;outline-offset:1px}
+@media (max-width:900px){.ho-switch>span,.ho-switch button i{display:none}.ho-switch button{padding:0 14px}.ho-switch button b{font-size:13px;color:inherit}}
+.ho-switch i{font-style:normal}
